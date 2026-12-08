@@ -8,7 +8,8 @@ export function Cells({ level, interactive, onTile }: {
 }) {
   const landmarks = [
     ['起点', level.spawn],
-    ['信标点', level.beacon],
+    ['信标与时间管接收口', level.beacon],
+    ['时间管入口', level.tube.entrance],
     ['踏板 A', level.plates.A],
     ['踏板 B', level.plates.B],
     ['闸门 A', level.gates.A],

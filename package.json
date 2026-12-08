@@ -6,16 +6,22 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "vite build"
+    "build": "vite build",
+    "verify": "node --experimental-strip-types scripts/verify-tube.ts",
+    "smoke": "bash scripts/run-smoke.sh",
+    "dom-smoke": "bash scripts/run-dom-smoke.sh",
+    "export-selection": "node --experimental-strip-types scripts/export-selection.ts",
+    "test": "npm run verify && npm run smoke"
   },
   "dependencies": {
+    "lucide-react": "^0.577.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "lucide-react": "^0.577.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "jsdom": "^31.0.1",
     "typescript": "~5.9.3",
     "vite": "^7.2.0"
   }

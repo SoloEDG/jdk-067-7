@@ -16,7 +16,7 @@ export function initialTurn(active: number): Turn {
   return {
     world: {
       tick: 0, actors, beacon: { position: station.beacon },
-      gates: { A: false, B: false }, handoffs: [], won: false,
+      gates: { A: false, B: false }, handoffs: [], tubeSends: [], won: false,
     },
     recorded: [],
     divergences: [],
@@ -54,7 +54,7 @@ export function runActions(past: readonly Tape[], actions: readonly Action[], re
 function act(world: World, actor: Actor, action: Action): { after: World; frame: Frame } {
   if (action === 'wait') return { after: world, frame: { action, position: actor.position, outcome: { kind: 'wait' } } };
   if (action === 'interact') {
-    const result = interactWithBeacon(world, actor);
+    const result = interactWithBeacon(world, actor, station.tube);
     return { after: result.world, frame: { action, position: actor.position, outcome: result.outcome } };
   }
   const target = addDirection(actor.position, action);

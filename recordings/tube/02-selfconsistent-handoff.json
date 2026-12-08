@@ -1,0 +1,48 @@
+{
+  "schema": "echo-relay.tube-recording/v1",
+  "id": "tube-selfconsistent-handoff",
+  "title": "自洽录制 · 三步时间管闭环交接",
+  "kind": "consistent",
+  "description": "同一角色在第3拍接收管回信标并拾取，经两格走到入口，第6拍实际持有并站在入口寄出；接收拍=寄送拍-3，闭环成立。",
+  "level": {
+    "name": "双门中继站",
+    "map": [
+      "#############",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#...........#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#############"
+    ],
+    "spawn": { "x": 1, "y": 4 },
+    "beacon": { "x": 1, "y": 2 },
+    "exit": { "x": 11, "y": 4 },
+    "gates": { "A": { "x": 5, "y": 4 }, "B": { "x": 9, "y": 4 } },
+    "plates": { "A": { "x": 2, "y": 2 }, "B": { "x": 2, "y": 6 } },
+    "tube": {
+      "id": "T3",
+      "name": "三步时间管",
+      "entrance": { "x": 3, "y": 2 },
+      "mouth": { "x": 1, "y": 2 },
+      "span": 3
+    }
+  },
+  "tracks": [
+    {
+      "actor": 1,
+      "role": "接收者 / 寄件人（同一枚信标的同一角色世界线）",
+      "actions": ["up", "up", "interact", "right", "right", "interact", "wait", "wait", "wait", "wait"]
+    }
+  ],
+  "annotation": {
+    "expectedStatus": "consistent",
+    "sendTick": 6,
+    "receiveTick": 3,
+    "sender": 1,
+    "receiver": 1,
+    "closedLoop": "第6拍寄送 ↔ 第3拍接收，差恰好 3 拍；每拍信标唯一归属"
+  }
+}

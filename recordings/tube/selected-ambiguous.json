@@ -1,0 +1,527 @@
+{
+  "schema": "echo-relay.tube-selection/v1",
+  "sourceRecording": "recordings/tube/03-ambiguous-two-outcomes.json",
+  "inputId": "tube-ambiguous-two-outcomes",
+  "decision": "同一输入存在两套自洽交接，逐拍对照后选定方案 A（candidate-1）作为本演出的正式回放。",
+  "rationale": "方案 A 由编号最小的原轮角色分身 1 在第 3 拍接收管回信标、第 6 拍站在入口寄出，与“原持有者”叙事一致；两套方案的一致性判定均通过，选择是演出层面的取舍而非对错。",
+  "selectedCandidateId": "candidate-1",
+  "comparison": {
+    "firstDivergenceTick": 3,
+    "differingTicks": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "judgment": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "single-beacon",
+        "label": "全程同一枚信标、每拍唯一归属",
+        "pass": true,
+        "detail": "共 11 个拍界，每拍信标状态唯一（地面/持有/管内），无双重归属。"
+      },
+      {
+        "id": "single-send",
+        "label": "每场演出最多一次寄送",
+        "pass": true,
+        "detail": "仅第 6 拍由分身 1 在入口寄出一次。"
+      },
+      {
+        "id": "send-precondition",
+        "label": "寄出时实际持有并站在入口",
+        "pass": true,
+        "detail": "第 5 拍界信标确由分身 1 持有，第 6 拍其位于入口 (3,2)。"
+      },
+      {
+        "id": "receive-backed",
+        "label": "三步前的接收由真实未来寄送支撑",
+        "pass": true,
+        "detail": "寄送第 6 拍 → 接收第 3 拍（差 3 拍），接收口 (1,2) 与管端一致。"
+      },
+      {
+        "id": "closure",
+        "label": "闭环传播无矛盾",
+        "pass": true,
+        "detail": "施加接收约束后寄送依然成立，回放可同时满足寄送与接收。"
+      }
+    ],
+    "summary": "选定回放通过全部时间管一致性判定：寄送与接收构成自洽交接，可作为本演出的正式回放。"
+  },
+  "selectedReplay": {
+    "id": "candidate-1",
+    "label": "方案 1（第 6 拍 · 分身 1 寄送 · 分身 1 接收）",
+    "commitSend": {
+      "tick": 6,
+      "actor": 1
+    },
+    "receiptActor": 1,
+    "sends": [
+      {
+        "kind": "tube-send",
+        "tick": 6,
+        "actor": 1,
+        "at": {
+          "x": 3,
+          "y": 2
+        }
+      }
+    ],
+    "arrivals": [
+      {
+        "kind": "tube-arrive",
+        "tick": 3,
+        "at": {
+          "x": 1,
+          "y": 2
+        },
+        "sendTick": 6,
+        "actor": 1
+      }
+    ],
+    "beats": [
+      {
+        "tick": 0,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "wait",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          },
+          {
+            "actor": 2,
+            "action": "wait",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 4
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "ground",
+          "at": {
+            "x": 1,
+            "y": 2
+          }
+        },
+        "events": [],
+        "key": "initial"
+      },
+      {
+        "tick": 1,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "up",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          },
+          {
+            "actor": 2,
+            "action": "up",
+            "from": {
+              "x": 1,
+              "y": 4
+            },
+            "to": {
+              "x": 1,
+              "y": 3
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "ground",
+          "at": {
+            "x": 1,
+            "y": 2
+          }
+        },
+        "events": []
+      },
+      {
+        "tick": 2,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "up",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "up",
+            "from": {
+              "x": 1,
+              "y": 3
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "ground",
+          "at": {
+            "x": 1,
+            "y": 2
+          }
+        },
+        "events": []
+      },
+      {
+        "tick": 3,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "interact",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "interact",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 1,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "held",
+          "actor": 1
+        },
+        "events": [
+          {
+            "kind": "tube-arrive",
+            "tick": 3,
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "sendTick": 6,
+            "actor": 1
+          },
+          {
+            "kind": "pick",
+            "tick": 3,
+            "actor": 1,
+            "at": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          {
+            "kind": "miss",
+            "tick": 3,
+            "actor": 2,
+            "reason": "同一接收拍信标已归分身 1"
+          }
+        ],
+        "arrival": {
+          "sendTick": 6,
+          "at": {
+            "x": 1,
+            "y": 2
+          }
+        },
+        "key": "choice"
+      },
+      {
+        "tick": 4,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "right",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "right",
+            "from": {
+              "x": 1,
+              "y": 2
+            },
+            "to": {
+              "x": 2,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "held",
+          "actor": 1
+        },
+        "events": []
+      },
+      {
+        "tick": 5,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "right",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "right",
+            "from": {
+              "x": 2,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "held",
+          "actor": 1
+        },
+        "events": []
+      },
+      {
+        "tick": 6,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "interact",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "interact",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "sent",
+          "sendTick": 6,
+          "actor": 1
+        },
+        "events": [
+          {
+            "kind": "tube-send",
+            "tick": 6,
+            "actor": 1,
+            "at": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "kind": "miss",
+            "tick": 6,
+            "actor": 2,
+            "reason": "信标正在时间管中回送"
+          }
+        ],
+        "key": "send"
+      },
+      {
+        "tick": 7,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "sent",
+          "sendTick": 6,
+          "actor": 1
+        },
+        "events": []
+      },
+      {
+        "tick": 8,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "sent",
+          "sendTick": 6,
+          "actor": 1
+        },
+        "events": []
+      },
+      {
+        "tick": 9,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "sent",
+          "sendTick": 6,
+          "actor": 1
+        },
+        "events": []
+      },
+      {
+        "tick": 10,
+        "actors": [
+          {
+            "actor": 1,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "actor": 2,
+            "action": "wait",
+            "from": {
+              "x": 3,
+              "y": 2
+            },
+            "to": {
+              "x": 3,
+              "y": 2
+            }
+          }
+        ],
+        "beacon": {
+          "kind": "sent",
+          "sendTick": 6,
+          "actor": 1
+        },
+        "events": []
+      }
+    ]
+  }
+}

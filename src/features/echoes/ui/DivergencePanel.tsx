@@ -10,6 +10,7 @@ function describe(outcome: Outcome) {
     case 'miss': return '没有接到信标';
     case 'pick': return '拾取地面信标';
     case 'drop': return '放下信标';
+    case 'tube-send': return '通过三步时间管寄出信标';
     case 'move': return '前进一格';
     case 'wait': return '原地等待';
   }

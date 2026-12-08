@@ -1,0 +1,56 @@
+{
+  "schema": "echo-relay.tube-recording/v1",
+  "id": "tube-paradox-early-receipt",
+  "title": "矛盾录制 · 提早接收使原持有者错过寄送",
+  "kind": "contradiction",
+  "description": "分身2在接收拍第5拍提早取走时间管回送的同一枚信标，导致原寄件人分身1在第8拍站在入口却无信标可寄。",
+  "level": {
+    "name": "双门中继站",
+    "map": [
+      "#############",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#...........#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#############"
+    ],
+    "spawn": { "x": 1, "y": 4 },
+    "beacon": { "x": 1, "y": 2 },
+    "exit": { "x": 11, "y": 4 },
+    "gates": { "A": { "x": 5, "y": 4 }, "B": { "x": 9, "y": 4 } },
+    "plates": { "A": { "x": 2, "y": 2 }, "B": { "x": 2, "y": 6 } },
+    "tube": {
+      "id": "T3",
+      "name": "三步时间管",
+      "entrance": { "x": 3, "y": 2 },
+      "mouth": { "x": 1, "y": 2 },
+      "span": 3
+    }
+  },
+  "tracks": [
+    {
+      "actor": 1,
+      "role": "原持有者 / 计划寄件人",
+      "actions": ["up", "up", "interact", "right", "right", "wait", "wait", "interact", "wait", "wait"]
+    },
+    {
+      "actor": 2,
+      "role": "提早接收者",
+      "actions": ["up", "up", "wait", "wait", "interact", "down", "down", "wait", "wait", "wait"]
+    }
+  ],
+  "annotation": {
+    "expectedStatus": "contradiction",
+    "sendTick": 8,
+    "receiveTick": 5,
+    "contradictionBeat": 8,
+    "rootCauseBeat": 5,
+    "sender": 1,
+    "earlyReceiver": 2,
+    "contradictionAt": "第 8 拍：分身1站在入口 (3,2) 但信标由分身2持有于 (1,4)，tube-send 前提不成立",
+    "causeAt": "第 5 拍：分身2在接收口 (1,2) 互动，取走第 8 拍寄送所对应的回送信标"
+  }
+}

@@ -18,4 +18,13 @@ export const station: Level = {
   exit: { x: 11, y: 4 },
   gates: { A: { x: 5, y: 4 }, B: { x: 9, y: 4 } },
   plates: { A: { x: 2, y: 2 }, B: { x: 2, y: 6 } },
+  tube: {
+    id: 'T3',
+    name: '三步时间管',
+    // 入口：寄出时玩家必须实际持有信标并站在此格
+    entrance: { x: 3, y: 2 },
+    // 接收口：寄送拍 s 的信标在 s - 3 拍于此显现（与信标基座同位）
+    mouth: { x: 1, y: 2 },
+    span: 3,
+  },
 };

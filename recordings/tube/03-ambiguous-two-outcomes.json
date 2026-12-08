@@ -1,0 +1,57 @@
+{
+  "schema": "echo-relay.tube-recording/v1",
+  "id": "tube-ambiguous-two-outcomes",
+  "title": "双解录制 · 同一输入的两套自洽交接",
+  "kind": "ambiguous",
+  "description": "两条相同轨道在第3拍同时于接收口互动、第6拍同时于入口互动；单信标归属可有两种自洽枚举：分身1或分身2完成接收并寄送。",
+  "level": {
+    "name": "双门中继站",
+    "map": [
+      "#############",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#...........#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#....#...#..#",
+      "#############"
+    ],
+    "spawn": { "x": 1, "y": 4 },
+    "beacon": { "x": 1, "y": 2 },
+    "exit": { "x": 11, "y": 4 },
+    "gates": { "A": { "x": 5, "y": 4 }, "B": { "x": 9, "y": 4 } },
+    "plates": { "A": { "x": 2, "y": 2 }, "B": { "x": 2, "y": 6 } },
+    "tube": {
+      "id": "T3",
+      "name": "三步时间管",
+      "entrance": { "x": 3, "y": 2 },
+      "mouth": { "x": 1, "y": 2 },
+      "span": 3
+    }
+  },
+  "tracks": [
+    {
+      "actor": 1,
+      "role": "轨道一",
+      "actions": ["up", "up", "interact", "right", "right", "interact", "wait", "wait", "wait", "wait"]
+    },
+    {
+      "actor": 2,
+      "role": "轨道二",
+      "actions": ["up", "up", "interact", "right", "right", "interact", "wait", "wait", "wait", "wait"]
+    }
+  ],
+  "annotation": {
+    "expectedStatus": "ambiguous",
+    "sendTick": 6,
+    "receiveTick": 3,
+    "candidateCount": 2,
+    "firstDivergenceTick": 3,
+    "candidates": [
+      { "id": "candidate-1", "receiver": 1, "sender": 1 },
+      { "id": "candidate-2", "receiver": 2, "sender": 2 }
+    ],
+    "selection": "由校验台逐拍对照后选定一套；报告中选定 candidate-1（分身1闭环）作为正式演出"
+  }
+}

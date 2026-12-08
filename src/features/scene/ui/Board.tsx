@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { Gate, Level, Point, World } from '../../../shared/document';
+import type { Gate, Level, Point, Tube, World } from '../../../shared/document';
 import { samePoint } from '../../../shared/grid';
 import { Cells } from './Cells';
 
@@ -20,6 +20,7 @@ export function Board({ level, world, active, interactive, route, onTile }: {
     aria-label="双门中继站地图">
     <Cells level={level} interactive={interactive} onTile={onTile} />
     {(['A', 'B'] as const).map(id => <PlateAndGate key={id} world={world} level={level} id={id} />)}
+    <TubeMarkers tube={level.tube} />
     <span className="marker spawn" style={styles(level.spawn)} aria-hidden="true"><i /></span>
     <span className="marker exit" style={styles(level.exit)} aria-hidden="true"><i>↗</i></span>
     {route.map(point => <i className="marker route" key={point.x + ':' + point.y} style={styles(point)} />)}
@@ -42,5 +43,26 @@ function PlateAndGate({ world, level, id }: { world: World; level: Level; id: Ga
   return <>
     <span className={`marker plate circuit-${id} ${world.gates[id] ? 'powered' : ''}`} style={styles(level.plates[id])} aria-hidden="true"><i>{id}</i></span>
     <span className={`marker gate circuit-${id} ${world.gates[id] ? 'powered' : ''}`} style={styles(level.gates[id])} aria-hidden="true"><i /></span>
+  </>;
+}
+
+function TubeMarkers({ tube }: { tube: Tube }) {
+  const mx = tube.mouth.x + 0.5;
+  const my = tube.mouth.y + 0.5;
+  const ex = tube.entrance.x + 0.5;
+  const ey = tube.entrance.y + 0.5;
+  return <>
+    <svg className="tube-link" viewBox={`0 0 13 9`} preserveAspectRatio="none" aria-hidden="true">
+      {/* 管内回送方向：入口 E（寄出拍 s）→ 接收口 M（接收拍 s-span） */}
+      <path d={`M ${ex} ${ey} C ${ex} ${ey - 1.3}, ${mx} ${my - 1.3}, ${mx} ${my}`}
+        className="tube-link-path" fill="none" />
+      <path d={`M ${mx - 0.22} ${my - 0.42} L ${mx} ${my} L ${mx + 0.22} ${my - 0.42}`}
+        className="tube-link-arrow" fill="none" />
+    </svg>
+    <span className="marker tube-mouth" style={styles(tube.mouth)} aria-hidden="true"><i>受</i></span>
+    <span className="marker tube-entrance" style={styles(tube.entrance)} aria-hidden="true"><i>入</i></span>
+    <span className="marker tube-tag" style={styles({ x: (tube.mouth.x + tube.entrance.x) / 2, y: tube.mouth.y - 1 })} aria-hidden="true">
+      <i>回送 −{tube.span} 拍</i>
+    </span>
   </>;
 }
